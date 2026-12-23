@@ -1,0 +1,7 @@
+{
+  "name": "commerce-collector",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "dependencies": {"playwright": "1.66.0-alpha-2026-11-18"}
+}

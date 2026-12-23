@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "TK & Amazon 评价采集器",
+  "version": "1.4.0",
+  "description": "TikTok 评论与 Amazon.de 商品评价采集，支持本地 Excel、CSV、JSON 导出。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "TK & Amazon 评价采集器",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.de/*",
+        "https://amazon.de/*"
+      ],
+      "js": [
+        "amazon.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

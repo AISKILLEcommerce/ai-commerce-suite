@@ -1,0 +1,4 @@
+interface:
+  display_name: "SSEU 德国视频提示词"
+  short_description: "看图生成德国带货转化导演版，强化钩子、卖点证据、CTA和快节奏德语口播"
+  default_prompt: "使用 $sseu-de-video-prompts，根据商品名和参考图生成德国15秒带货转化导演版，口播采用38–45词快节奏模式，保留逐镜细节。"

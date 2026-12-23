@@ -1,0 +1,11 @@
+<details><summary>历史生成尝试与待核对费用</summary>
+{% for old in v.generations %}
+<section class="panel">
+  <p>视频版本 {{old.version}} · 供应商任务 ID：{{old.snapshot.provider_id or '未取得'}}<br>原状态：{{old.snapshot.state}} · 原因：{{old.snapshot.error or '无'}}<br>保留预留 {{old.reservation|money}} · 已记账 {{old.cost|money}} · {{old.fee_status}}</p>
+  {% if old.fee_status == 'needs_reconciliation' %}
+  <p>此尝试不占用生成并发；费用仍在批次预留中，未当作零费用。</p>
+  <form method="post" action="/videos/{{v.id}}/settle-fee"><input type="hidden" name="csrf" value="{{ request.state.csrf }}"><input type="hidden" name="version" value="{{old.version}}"><label>已核对的此版本费用<input type="number" name="amount" min="0" max="1000000" step="0.01" required></label><label class="inline"><input type="checkbox" name="confirmed_fee" value="1" required> 已核对该供应商任务的费用（确认未收费可填 0）</label><button class="secondary">确认历史尝试费用</button></form>
+  {% endif %}
+</section>
+{% else %}<p>尚无历史生成尝试。</p>{% endfor %}
+</details>

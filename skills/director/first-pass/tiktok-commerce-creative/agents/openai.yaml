@@ -1,0 +1,9 @@
+interface:
+  display_name: "TikTok 带货创意导演 V5.0"
+  short_description: "从消费者洞察到原创分镜、人物表演、AI 制作与投放复盘"
+  default_prompt: "用 $tiktok-commerce-creative 根据我给的商品和市场自主创作，或按要求改稿、审片和复盘。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  products: ["chatgpt", "codex", "api", "atlas"]
+  allow_implicit_invocation: true

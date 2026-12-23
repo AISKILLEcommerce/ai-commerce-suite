@@ -1,0 +1,23 @@
+豆奶批量视频工具 V4.4  /  分镜 V4.0
+适用范围为 2026-12-14 上传的 Windows 源码目录。增量升级，不是整套运行环境。无需重新创建商品图片。
+
+一、安装
+等当前提交完成，暂停新任务并退出原工作台及 worker。把整个 Update44 文件夹解压到与 control.py、control.cmd 同级，双击 Update44 内的 Install.cmd。若放在其他位置，按提示拖入原程序根目录。使用原 DOUNAI_PYTHON 或原 Codex 缓存路径，最后才尝试系统 Python，需 Python 3.10+ 和 Pillow，图形入口需要 tkinter。安装前比较 batch.py、free_creation.py 的 SHA-256，不同则停止，避免覆盖其他版本。
+安装到项目的 skill-distribution 和当前 CODEX_HOME/skills（默认用户目录 .codex/skills）中的 tiktok-video-storyboard。已有同名文件备份到项目 backup-plant44。不同目录下的旧 V3 副本不会被删除，如有重复请指定 V4.0。安装不改账号、配置、队列数据库，也不启动生成。
+
+二、日常批量导入
+1. 在原目录双击 Plant44.cmd。此入口独立于原 EXE，原窗口的版本字样不变。只对通过本入口或下方命令创建的 PK44 商品任务自动加锁。既有任务和旧的导入渠道不自动重写。
+2. 一批选择一个 SKU。输入每条完整的 15 秒 9:16 德国站视频提示词，多条之间单独写一行 ---。不要再次粘贴锁定段。首图整株、第二图结构由程序自动提供。右侧按条目序号逐张添加分镜、人物、装配，第一张附图按分镜处理，一批不可重复使用同一张分镜。改动脚本顺序后请重新核对附图。
+3. 预检会在 plant-drafts 内保留输入与成稿。检查盆色、篮款、角色比例、台词和附图顺序。导入后显示批次号，回原工作台选择该批次启动。原有控制入口也支持 control.cmd start --batch-id 批次号，仅在确实要生产时使用。重复导入完全相同的输入返回已有任务。重做按原有复制或修订流程，修订须保留锁定段并重新授权。
+4. 默认 6 款，PB180-WHITE、OL180-BASKET 为优先款。其余 PB150-WHITE、PB150-BLACK、PB180-BLACK、OL180-BLACK。未确认的两款橄榄树禁止替代。若已登记同名不同商品，停止并保留已有记录。橄榄树篮身高标注不一致，暂不宣传具体数值。
+5. 预检与提交校验处理文件身份、图序、提示词锁定段及部分明显文字冲突。不能自动识别新分镜图的像素内容或保证视频不变形。确保分镜经过 V4.0 逐格检查，成片按 03_scale 和原图复查。视频首尾及切镜点核对盆沿、脚底、最高叶和主分叉。身高只在同一平面比较。未附分镜也可导入。
+
+三、命令行与 Codex
+在项目根目录用原 Python 解释器执行（下方 python 指原解释器）。准备和导入两步可以分别运行。保留原协议 4.1 以兼容现有队列，V4.4 是工具发布版本。
+python -X utf8 plant44.py check
+python -X utf8 plant44.py prepare plant44-example.json
+python -X utf8 plant44.py import 自己的文件.json
+示例含两条脚本，先复制再编辑。items 可包含 title、video_type、final_prompt、storyboard_images（相对于 JSON 的路径字符串列表）、voiceover_de、voiceover_zh、caption_de、caption_zh。每批 1 至 200 条，每条含锁定词最长 7000 字符。源稿与最终稿分别存放在 prepared-* 下的 input.json 和 batch.json。导入时以加入锁定段的最终 JSON 为绑定来源。正式导入会登记所选 SKU，写入待生产队列，不发起生成。无 tkinter 时可用本方式。
+
+四、回滚
+先暂停并退出程序。保留备份，双击同目录 Rollback.cmd。回滚恢复程序和同名 Skill 文件，不迁移或删除已登记商品、任务和草稿。回滚前请处理好新批次，旧程序不具备新增的锁定校验。检查到安装后改动将停止，避免覆盖。

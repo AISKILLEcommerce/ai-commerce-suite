@@ -1,0 +1,21 @@
+豆奶批量视频工具 V3.5
+2026-12-04，北京时间
+
+正式项目的Python源码已增量更新。生产调度继续暂停。对照稿只在data/v35-acceptance生成，计划写入隔离SQLite，没有登记生产审核、入队或请求生成。原橄榄树草稿及审核记录保留。
+
+主要改动
+- diversity/prompt_v34.py 合并同镜重复子句，保存字段、保留字段与依据，直接输出执行内容。只做可核对的文字合并。近义句如不能确认等价，交作者复核。
+- diversity/narrative_execution.py 和 intra_video_quality.py 执行明确镜头上下限及原时间锁，检查实际一镜到底与多空间。痛点解决缺少实际问题、方案和可见结果时标记复核。
+- diversity/creative_planner.py、service.py 支持先按类型提供editorial_angles。计划保存事实、类型、人物约束及明确锁定，普通创意建议保留给作者参考。视觉库沿用，色调选择从四项固定白名单恢复到兼容筛选，统一白盆曝光说明已移除。
+- diversity/product_facts.py 单独保留确认规格、确认功能、消费者价值字段。确认仿真类别后可向作者提示不依靠水与光生长的推导，编译器不会自动加入承诺或开放接触演示。
+- diversity/creative_service.py 输出节奏集中提示，脚本规则覆盖与语义复核状态分开。Codex对这10条具体稿件的复核单独随交付附上。自动程序未接入外部语义模型。
+- SSEU SKILL.md 同步作者职责。test_v35_creative.py 增加原稿反例与编译/镜头/事实检查。
+
+使用
+先依SSEU看原图和事实。可在直接商品请求的products项或表格product_options项设置editorial_angles，以视频类型为键，每项填buyer_need、purchase_reason、visible_payoff、next_step。用户明确镜头要求继续用shot_constraints。运行pipeline.py plan后按约束创作。用control.cmd prepare做生产前校验，最终完整提示词仍需要任务台人工审核。新稿具备编译文本，尚有规则人工复核项，未经过生产prepare全链路验证。
+对照目录每条包含结构脚本、原稿、旧稿新编、新稿最终正文和规则及合并记录。逐条整改与语义复核.txt是已执行的文本复核，不代表最终人工批准或真实成片效果。
+
+回滚
+1. 保持暂停，关闭执行中的调度。备份发生在本次修改前，位于backups/V3.5-before-20261204-104216。
+2. 从备份恢复本说明列出的diversity Python文件和skills/sseu-de-video-prompts/SKILL.md。新增测试和离线对照稿可继续留作证据。
+3. 保留生产SQLite、历史队列及D盘归档。优化只作用于再次编译；如需重新准备新文本，走原有新哈希与人工审核程序。

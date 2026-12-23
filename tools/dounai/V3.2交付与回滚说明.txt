@@ -1,0 +1,65 @@
+﻿豆奶批量视频工具 V3.2 交付与回滚说明
+日期：2026-12-03（北京时间）
+
+已在正式项目增量部署Python编译器及调用入口。本次未修改C#工作台，无需重新构建EXE；两个原工作台继续调用本项目batch.py/pipeline.py。
+历史script.json、job.json、最终提示词、图片、计划、D盘文件及SQLite逐文件/数据库SHA256与修改前一致。未新建任务，没有任何真实视频POST或付费API调用。
+用户已确认此前失败源于图片低分辨率，本升级不将提示词长度当成失败原因。本次只验证结构、文本及编译行为，未做新模式成片对照，不宣称视频质量/自然度/带货表现已提高。
+
+实际调用链
+check_script.check → speech_profiles.compile_for_profile → _compiler.compile_script（原代码保持）→ 原有V3质量审核 → 新compile_model_prompt（按显式模式选择）。
+original默认保持原V3；optimized合并明确重复和模板；compact在其基础上将完全一致的构图/摄影说明保留全局一次。内部script.json不改动，三模式共用原计划和指纹。同脚本不能换模式绕过去重。
+使用交付对照/提示词完整对照.html，切换10条视频及模式，查看左右完整提示词和审计详情。各视频子目录含3份完整.txt、3份报告、完整内部脚本和参考图哈希快照，以及两份未批准的复核模板。metrics.csv供查看实际指标。
+
+优化与边界
+商品一致性、人物服装发型、场景连续、原色和白平衡曝光提升为全局；每镜保留独有事件、时间、动作、商品互动、摄影与特殊连续要求，不截断，不强制拆镜。复杂稿可超过建议1000–2000字符，7000字符兼容上限仍在。
+去除的内容有before/after和依据：明确的编译器通用移动句、重复的全局/本镜完整子句、已经包含在实际事件中的复制动作模板、画面栏重复的实际口播、明确商品资料来源前缀/独立句。不改变德语里的事实数字，不补写性能或使用结果。
+没有自动把原稿全面改写成新的德语广告，也没有伪造德语母语审核。脚本仍需助手/人工按消费者需求、商品事实、卖点、购买理由和画面证明创作；程序只对明确资料来源句作有限清理，并报告口播建议及重复首尾句。建议可用--options / --prompt-options传入speech_targets、speech_preset配置，不为凑词数自动填话。
+
+冲突检查
+规则覆盖：平视与低机位、全景与局部近景、静态与移动、无人和人物动作、POV与正面口播、接触限制、短镜多动作、镜头与证据明显错配、重量被当作视觉证据、重复人物动作、末镜仍引用下一镜等。
+已知模板歧义有自动处理依据；作者独有动作、实际商品可见事实和旁白关系不做不可靠语义修复。复杂语义、商品身份、德语自然度、购买理由与画面对应保留人工复核项。
+ready字段只表示现有兼容硬规则通过，prompt_optimization.ready_to_enqueue和requires_manual_review会明确区分人工审核。优化模式有人工复核项时不能直接入队；需人工逐项检查后在任务项携带与script_digest及prompt_sha256绑定的prompt_review记录（approved/reviewer/reviewed_at）。任何改动失效，人工复核不能覆盖硬错误；复核不等于真实生成授权。
+
+保留功能及验证
+未改内容创意库、视觉风格库、人物混合配额、商品事实、动态1–8镜、结构指纹、镜头行为相似度、原脚本质量审核、四并发、图片质量、失败熔断、D盘归档和历史任务。
+V3.2 25项、V3.1 25项、原V3 16项，共66项离线测试通过。原V3回归只把旧测试夹具路径定向到正式源码和隔离测试目录，没有改断言与业务逻辑。详情分别见v32-tests.txt、v31-regression.txt、v3-regression.txt。
+10条脚本覆盖1–8镜；original与全部10条已保存提示词逐字一致。原_compiler.py函数体和speech_profiles.py保持原样。专项测试包含独有连续性、反截断、上限、原脚本/历史不变、建议词数非强制及审核绑定。
+
+实际字符与口播统计
+序号 | 镜头 | original字符 | optimized字符 | compact字符 | optimized合并次数 | 德语原词数→模型词数 | 待人工复核数
+01 | 1 | 2308 | 1463 | 1463 | 7 | 40→38 | 2
+02 | 8 | 4743 | 2635 | 2303 | 71 | 42→42 | 9
+03 | 3 | 3009 | 1856 | 1832 | 29 | 40→40 | 4
+04 | 6 | 4021 | 2264 | 2204 | 54 | 42→42 | 20
+05 | 4 | 3436 | 2041 | 2005 | 39 | 39→37 | 9
+06 | 7 | 4580 | 2583 | 2315 | 62 | 42→42 | 15
+07 | 2 | 2959 | 1836 | 1824 | 22 | 42→42 | 2
+08 | 5 | 3793 | 2156 | 2108 | 46 | 40→40 | 7
+09 | 5 | 3781 | 2309 | 2108 | 43 | 41→41 | 6
+10 | 4 | 3594 | 1992 | 1956 | 39 | 42→34 | 14
+合计：36224→21135（optimized减少41.65%）；compact 20118（减少44.46%）。这只是文本字符变化，不表示视频效果改善。
+当前10条优化稿均有人工复核项，没有把它们标记成已人工审核通过，没有把它们重新入队。
+
+修改文件
+batch.py
+pipeline.py
+prompt_compare.py
+test_v32.py
+skills/sseu-de-video-prompts/SKILL.md
+skills/sseu-de-video-prompts/references/prompt-modes.md
+skills/sseu-de-video-prompts/scripts/_compiler.py
+skills/sseu-de-video-prompts/scripts/check_script.py
+skills/sseu-de-video-prompts/scripts/_prompt_modes.py
+
+常用离线命令（从项目目录运行，python使用已安装运行时）
+python prompt_compare.py --current-areca-ten --out data/v32-comparison/新的目录
+python prompt_compare.py --input 脚本.json --mode all --out 新目录
+python skills/sseu-de-video-prompts/scripts/check_script.py --input 脚本.json --name 商品 --compilation-mode optimized --out 新报告.json
+批次请求/任务清单填写compilation_mode可选择模式；未填写为original。prompt_options中speech_targets是建议配置。输出必须新目录/新文件，避免覆盖历史。
+
+回滚方案
+备份目录：C:\Users\USER\Documents\Codex\2026-12-01\new-chat-2\outputs\豆奶批量视频工具\backups\V3.2-pre-fix-20261203-142146
+1. 保持现有暂停，退出调度进程。先备份当前源文件和新对照报告。
+2. 将备份的batch.py、pipeline.py与skills/sseu-de-video-prompts目录中的原文件复制回原位置；可保留新增对照文件作为证据。原EXE、config.json未更改，无需替换。
+3. 不恢复或删除生产SQLite，不清空队列，不动D盘。修改前数据库备份只作灾难恢复，本次生产库SHA256完全未变。
+4. 仅需停用新模式时，将新清单/请求的compilation_mode改回original即可，原创意和脚本指纹不变；不要修改任何历史任务prompt。

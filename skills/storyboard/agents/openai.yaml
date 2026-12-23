@@ -1,0 +1,14 @@
+interface:
+  display_name: TikTok 带货分镜制作 V5.2
+  short_description: 每条脚本生成一张高清宫格，逐格核对人物、商品、时间轴与动作连续性
+  default_prompt: 指定商品图时以目标款为准，轻调脚本与分镜。使用 $tiktok-video-storyboard 根据我的脚本和商品图制作高清分镜宫格，复刻时保留商品动作并统一换演员、微调布景，附上格位和时间轴。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
+

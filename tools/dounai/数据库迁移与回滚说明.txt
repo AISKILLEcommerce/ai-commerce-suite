@@ -1,0 +1,55 @@
+V3.3说明优先（2026-12-03）：本文件以下为历史版本记录。当前迁移、启用及回滚请使用V3.3数据库迁移与回滚.md；不得执行旧版激活脚本覆盖V3.3，旧调度回滚后必须保持暂停。
+
+数据库迁移
+
+原生产数据库：完整项目/data/queue.sqlite3。
+本次不对其执行ALTER、删除、任务状态更新或远端ID修改。
+开发前已使用SQLite在线备份接口保存所有现有SQLite数据库，并保留代码、配置与原主程序。
+备份目录：本聊天outputs/运营升级备份_20261203。
+backup-manifest.json记录完整备份文件、长度和SHA256。
+
+新增数据库：完整项目/data/operations/publish.sqlite3，schema_version=1。
+独立表：settings、accounts、source_metadata、discoveries、publish_tasks、logs、worker、resources。
+启用WAL和busy_timeout，每次关键状态更新持久化事务。
+publish_tasks含任务ID、来源ID、商品ID/标题、路径、SHA256、文案、标签、市场、账号、浏览器环境、计划时间、完整发布状态、重试、发布时间/链接、错误、截图、创建更新、心跳、远端publish_id、正式发布保护标记及测试标记。
+唯一约束：source_task_id、video_sha256；活动任务具有账号互斥索引，非测试模式具有浏览器环境互斥索引。
+settings默认暂停、关闭自动检索与正式自动发布、启用测试模式、并发1。
+
+程序恢复
+
+Worker用操作系统文件锁保证同一发布数据库只有一个进程调度。
+重启时，发布前中断的活动任务转paused；已经记录发布副作用的活动任务转publish_unknown。
+原账号和publish_id不变，不换账号规避限制。
+未知任务必须查询平台结果或提供人工核对证据，禁止直接重试。
+ready_to_publish且test_passed=1的任务不会被重新当作待发布任务执行。
+
+新版启用
+
+当前原TaskBoard.exe仍运行，所以未强制覆盖。
+先正常暂停并退出原任务台，再在完整工程目录执行：
+powershell -ExecutionPolicy Bypass -File .\activate-operations.ps1
+该脚本先备份当前exe，再使用已经编译的TaskBoard.next.exe替换；不动生产数据库及归档。
+现在即可用start-operations-ui.cmd独立打开运营窗口，无须停止生产窗口。
+
+回滚
+
+先在运营界面暂停运营，并正常关闭原任务台。保留全部发布审计记录。
+执行：
+powershell -ExecutionPolicy Bypass -File .\rollback-operations.ps1 -BackupDirectory "实际备份目录\运营升级备份_20261203"
+
+脚本核验备份清单的SHA256，保存当前代码副本，再还原TaskBoard.cs、batch.py、build.ps1和TaskBoard.exe。
+不会删除data/operations，不清空data，不覆盖生产数据库，不移动D盘视频归档。
+新增模块文件可保留闲置，不影响恢复的原代码。
+备份数据库用于紧急人工恢复，不应直接覆盖后续已变化的生产队列，以免丢失新任务。
+
+验收边界
+
+本次18项组件及本地浏览器测试通过，编译成功，首次核对时，生产库表结构、jobs和attempts与备份逻辑一致。交付期间原视频生成继续运行，新增生产任务、尝试及视觉计划记录，并更新了部分原待提交任务。最终报告记录实际差异并核对原任务ID和历史尝试记录均保留；这些变化不由只读运营检索器写入，未使用旧数据库覆盖。
+SQLite在线备份生成的文件字节布局可能不同，因此数据库保护使用表结构与全表记录逻辑核对，不以备份文件字节相等代替内容核对。
+原DiversityWindow.cs、IosTheme.cs、pipeline.py、config.json和queue-status.json有独立哈希保护核对。
+未重新运行付费视频生成或脚本创作任务。
+
+[V3.4] 新增final_prompt_reviews及批次审核表、账号资源池表；迁移为非破坏新增，历史jobs/attempts和安全记录不改写。
+
+[V3.4] prepare只生成待审核资料；在任务台最终提示词审核窗口批准后才允许入队。审核绑定最终提示词、脚本、原图SHA256、顺序、模型、时长和编译模式。
+[V3.4] 新增final_prompt_reviews及批次审核表、账号资源池表；迁移为非破坏新增，历史jobs/attempts和安全记录不改写.

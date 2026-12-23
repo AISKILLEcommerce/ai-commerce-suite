@@ -1,0 +1,13 @@
+interface:
+  display_name: 视频逆向导演 V0.3
+  short_description: 还原话术、动作与镜头节奏，换款生成成对提示词，逐段对比成片
+  default_prompt: 用 $video-reverse-director 逆向拆解原片，保留话术和表演节奏，按指定商品适配并一次交齐各段视频和分镜提示词。若要求对比成片，逐项定位偏差并给出修复建议。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

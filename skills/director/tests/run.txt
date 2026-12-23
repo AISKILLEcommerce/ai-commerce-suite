@@ -1,0 +1,13 @@
+test_bad_data (__main__.Check.test_bad_data) ... ok
+test_batch (__main__.Check.test_batch) ... ok
+test_catalog (__main__.Check.test_catalog) ... ok
+test_cohorts (__main__.Check.test_cohorts) ... ok
+test_export (__main__.Check.test_export) ... ok
+test_lock (__main__.Check.test_lock) ... ok
+test_real_batch (__main__.Check.test_real_batch) ... ok
+test_timelines (__main__.Check.test_timelines) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.184s
+
+OK

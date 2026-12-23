@@ -1,0 +1,8 @@
+豆奶 V4.1 Codex 正式入口
+
+新创作使用 tiktok-commerce-creative。成稿入队、外部原稿和生产状态使用 dounai-production。详见 V4.1操作与回滚.txt、V4.0生产协议.txt。
+product-context 默认只返回现行商品和参考图。--limit N 显式取历史；--with-feedback 显式取登记偏好和反馈。
+历史兼容的 prepare/import/plan/strategy-status 需指定 --legacy-maintenance。其编译逻辑不进入新创作。
+预检使用 --dry-run。外部成稿用 external-import --file 协议JSON --source-file 原文件 --dry-run。正式导入待生产。用户明确授权指定批次启动。成片由人工审核。
+按用户明确授权 start --batch-id 批次ID。只向被授权的当前批次发新请求。查询使用 status、free-status、archive；启动回执不是生成完成。
+关联及重试必须指定确切ID和已有授权证据，提交不明仍需核对，禁止盲目重发。

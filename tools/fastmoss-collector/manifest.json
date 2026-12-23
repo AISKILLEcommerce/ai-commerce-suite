@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "FastMoss 商品数据采集助手（本地版）",
+  "version": "1.0.0",
+  "description": "在许可范围内整理商品页面数据、导入官方导出文件并生成本地 Excel/JSON/ZIP。非 FastMoss 官方产品。",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "scripting", "activeTab"],
+  "host_permissions": ["https://fastmoss.com/*", "https://*.fastmoss.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "打开 FastMoss 商品数据助手"},
+  "side_panel": {"default_path": "panel.html"},
+  "icons": {"16":"icons/icon16.png","48":"icons/icon48.png","128":"icons/icon128.png"}
+}

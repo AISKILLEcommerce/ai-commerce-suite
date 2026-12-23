@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><h1>运行耗时与并发</h1><p>来自实际请求计时与worker采样；历史缺失数据显示为“—”。</p></div><a class="button secondary" href="/costs">返回费用统计</a></div>
+<div class="summary-strip"><div><span>当前占用生成名额</span><strong>{{metrics.current_generation}}</strong></div><div><span>采样峰值</span><strong>{{metrics.peak_generation}}</strong></div><div><span>平均在途 · 按运行时间加权</span><strong>{{metrics.average_generation if metrics.average_generation is not none else '—'}}</strong></div></div>
+<p class="helper">{{metrics.note}} 已观察 {{metrics.observed_seconds}} 秒。查询并发上限 {{limits.polls}}，下载校验并发上限 {{limits.results}}；这些执行上限与视频生成名额分别设置。</p>
+<section class="surface form-section"><h2>各环节耗时</h2><div class="table-wrap"><table><thead><tr><th>环节</th><th>操作次数</th><th>平均</th><th>P95</th><th>最大</th><th>失败 / 中断 / 执行中</th></tr></thead><tbody>
+{% set names={'submit':'提交供应商（含上传等准备）','status':'查询状态 / 确认结果','download':'获取原结果（含必要元数据请求）','validation':'本地视频校验'} %}
+{% for s in metrics.stages %}<tr><td>{{names.get(s.stage,s.stage)}}</td><td>{{s.operations}}</td>{% for key in ['average_ms','p95_ms','max_ms'] %}<td>{{(s[key]|round(1)) ~ ' ms' if s[key] is not none else '—'}}</td>{% endfor %}<td>{{s.errors}} / {{s.interrupted}} / {{s.running}}</td></tr>{% else %}<tr><td colspan="6">尚无新计时记录。原有任务与费用记录保留。</td></tr>{% endfor %}
+</tbody></table></div><p class="helper">提交成功不代表生成成功；查询错误包括供应商明确终态失败。中断记录表示操作结束时间未知，未补为零。</p></section>
+<section class="surface form-section"><h2>生成尝试 · 最近200条</h2><div class="table-wrap"><table><thead><tr><th>任务 / 版本</th><th>观察到的供应商总耗时</th><th>观察到的排队</th><th>观察到的生成</th><th>服务端创建至完成</th><th>完成可见性延迟</th><th>服务端创建至完成</th><th>完成可见性延迟</th><th>供应商终态</th></tr></thead><tbody>
+{% for a in metrics.attempts %}<tr><td><a href="/batches/{{a.batch_id}}#video-{{a.video_id}}">{{a.video_id|vid}} · v{{a.version}}</a></td>{% for key in ['observed_supplier_seconds','observed_queue_seconds','observed_generation_seconds','provider_total_seconds','completion_visibility_seconds'] %}<td>{{(a.get(key)|round(2)) ~ ' s' if a.get(key) is not none else '—'}}</td>{% endfor %}<td>{{{'completed':'生成完成','failed':'明确失败'}.get(a.terminal_status,'尚未确认')}}</td></tr>{% else %}<tr><td colspan="7">升级前的任务没有可靠起止时间，保留为空。</td></tr>{% endfor %}
+</tbody></table></div><p class="helper">若供应商从未返回可识别的排队或生成中状态，对应耗时保持未知。供应商返回created_at/completed_at时单独显示；完成可见性延迟包含网关状态传播、转存或轮询发现差异，不能全部归为轮询耗时。</p><a href="/api/metrics" class="button secondary">查看统计 JSON</a></section>
+{% endblock %}

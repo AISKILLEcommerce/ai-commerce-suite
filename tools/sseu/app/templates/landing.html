@@ -1,0 +1,32 @@
+{% from 'ui.html' import icon %}
+<!doctype html>
+<html lang="zh-CN" data-site="sseu"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111d"><meta name="description" content="SSEU AI 视频生产工作台：从商品、脚本到视频审核与交付。">
+<title>SSEU</title><link rel="icon" type="image/svg+xml" href="/static/sseu-mark.svg">
+<link rel="stylesheet" href="/static/sseu-landing.css"><link rel="stylesheet" href="/static/sseu-scene/hero-reference.css"><link rel="stylesheet" href="/static/sseu-scene/single-trading.css"><link rel="stylesheet" href="/static/sseu-adaptation.css">
+<script type="module" src="/static/sseu-scene.js"></script><script defer src="/static/sseu-landing.js"></script>
+</head><body>
+<a class="skip-link" href="#sseu-tools">跳到主要内容</a>
+<div id="scene-fallback" aria-hidden="true"></div><div id="canvas-wrapper" aria-hidden="true"><canvas></canvas></div>
+<main data-scene="Trading">
+<section class="hero" data-chapter="Hero" data-chapter-first="true" data-theme="light" data-astro-cid-226k2nfd aria-label="SSEU 首页">
+<h1 class="sr-only">SSEU</h1><div class="hero-inner" data-astro-cid-226k2nfd>
+<svg class="logo logo-mb" data-astro-cid-226k2nfd xmlns="http://www.w3.org/2000/svg" width="285" height="183" viewBox="0 0 285 183" aria-hidden="true"><image href="/static/sseu-mark.svg" x="109" y="24" width="67" height="67"/><text class="haomao-mobile-title" x="142.5" y="132" text-anchor="middle">SSEU</text></svg>
+<svg class="logo logo-dk" data-astro-cid-226k2nfd xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1142 84" aria-hidden="true"><image href="/static/sseu-mark.svg" x="-2" y="-8" width="100" height="100"/><g class="haomao-desktop-title"><text x="165" y="62">SSEU</text></g></svg>
+</div></section>
+<section class="background-scroll-chapter" data-chapter="TradingChapter" id="trading-chapter" data-theme-chapters="dark" aria-labelledby="sseu-tools-title">
+<div class="product-showcase" id="sseu-tools">
+<div class="showcase-intro"><p class="showcase-kicker">SSEU TOOLS</p><h2 id="sseu-tools-title">把想法变成可用的工具</h2><p>从脚本创作到视频生产，保持清晰、专注的工作流。</p></div>
+<article class="showcase-feature showcase-feature--canvas"><div class="showcase-copy"><p class="showcase-kicker">01 / PRODUCTION</p><h3>视频生产工作台</h3><p>连接商品、脚本和生成任务。从一条样片开始，让每个视频都有对应的文案、版本与审核记录。</p><a class="feature-link" href="/tasks">进入任务中心 {{icon('arrow')}}</a></div><div class="showcase-canvas-pair"><button class="showcase-media image-preview" type="button" data-full-src="/static/sseu-previews/tasks.png" aria-label="放大查看 SSEU 任务中心示例"><img src="/static/sseu-previews/tasks.png" alt="SSEU 本地 Mock 任务中心示例" width="1440" height="900" loading="lazy"></button><button class="showcase-media image-preview" type="button" data-full-src="/static/sseu-previews/models.png" aria-label="放大查看 SSEU 模型设置示例"><img src="/static/sseu-previews/models.png" alt="SSEU 文本与视频模型设置示例" width="1440" height="900" loading="lazy"></button></div></article>
+<article class="showcase-feature showcase-feature--video"><div class="showcase-copy"><p class="showcase-kicker">02 / VIDEO LIBRARY</p><h3>视频与文案，一一对应</h3><p>在素材库预览成片，核对文案与口播，保留人工编辑记录。按审核结果下载视频和对应文案。</p><a class="feature-link" href="/library">打开视频素材库 {{icon('arrow')}}</a></div><div class="showcase-video-stack"><button class="showcase-media image-preview" type="button" data-full-src="/static/sseu-previews/library.png" aria-label="放大查看 SSEU 视频素材库示例"><img src="/static/sseu-previews/library.png" alt="SSEU 本地 Mock 视频素材库示例" width="1440" height="900" loading="lazy"></button><div class="landing-feature-cards"><a href="/formulas"><span>德国脚本公式</span><small>场景、分镜、德语目标口播</small>{{icon('arrow')}}</a><a href="/settings"><span>模型与清晰度</span><small>文本 / 视频模型独立选择</small>{{icon('arrow')}}</a></div></div></article>
+<section class="company-info" aria-labelledby="sseu-about-title"><div class="company-info__heading"><p class="showcase-kicker">SSEU WORKSPACE</p><h2 id="sseu-about-title">让生产过程，有据可查</h2><p>商品事实、任务版本、文案审核与费用预留，保存在同一个本地工作区。</p></div><div class="landing-about-grid"><div><span>01</span><h3>真实任务状态</h3><p>排队、生成、失败和待核对分别记录，重启后恢复已有任务。</p></div><div><span>02</span><h3>先样片，后批量</h3><p>按任务选择模型和清晰度，提交前检查预算并预留费用。</p></div><div><span>03</span><h3>人工核对再交付</h3><p>视频、文案与编号绑定，保留编辑历史，按审核结果批量导出。</p></div></div>
+<p class="landing-mode-note">当前为本地 Mock 模拟测试版。示例画面与界面预览不代表真实 AI 生成或实时业务数据。</p>
+<footer class="site-footer"><p class="site-footer__copyright">SSEU · AI 视频生产工作台</p><div class="site-footer__links"><a href="/director">创意导演</a><span aria-hidden="true">·</span><a href="/tasks">任务中心</a><span aria-hidden="true">·</span><a href="/guide">使用文档</a><span aria-hidden="true">·</span><a href="/settings">模型设置</a></div></footer></section>
+</div></section></main>
+<a class="experience-cta" href="/tasks"><span>开始体验</span></a>
+<div class="tool-downloads" aria-label="功能入口"><a class="tool-download-card" href="/batches/new"><span class="tool-download-icon" aria-hidden="true">{{icon('plus')}}</span><span class="tool-download-copy"><strong>创建视频任务</strong><small>从一条样片开始</small></span><span class="tool-download-arrow" aria-hidden="true">↗</span></a><a class="tool-download-card" href="/library"><span class="tool-download-icon" aria-hidden="true">{{icon('video')}}</span><span class="tool-download-copy"><strong>视频素材库</strong><small>预览与审核成片</small></span><span class="tool-download-arrow" aria-hidden="true">↗</span></a></div>
+<a class="api-doc-link" href="/guide"><span>文档</span><span class="api-doc-arrow" aria-hidden="true">↗</span></a>
+<button type="button" id="scene-motion" class="scene-motion" aria-pressed="false">暂停背景动画</button>
+<dialog id="landing-preview" class="image-viewer" aria-label="界面示例预览"><form method="dialog"><button class="image-viewer__close" value="close" aria-label="关闭图片预览" autofocus>×</button></form><img class="image-viewer__image" src="/static/sseu-previews/tasks.png" alt="SSEU 任务中心示例"><p class="image-viewer__status">本地 Mock 演示界面，非实时任务数据</p></dialog>
+</body></html>

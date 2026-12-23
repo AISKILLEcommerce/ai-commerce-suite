@@ -1,0 +1,4 @@
+interface:
+  display_name: "SSEU Germany Creative V3"
+  short_description: "按商品事实和创意计划创作德国带货视频脚本与独立发布文案"
+  default_prompt: "使用 $sseu-de-video-prompts，按商品图片、事实和V3创意计划创作德国15秒视频脚本与独立发布文案。"

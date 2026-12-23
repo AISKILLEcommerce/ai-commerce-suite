@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}创意导演 · SSEU{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/director.css">
+<script defer src="/static/director.js"></script>
+<div class="director">
+<header><div><small>DIRECTOR &nbsp; / &nbsp; 9:16 · 15 秒</small><h1>{{d.name if project else '创意导演'}}</h1>
+<p>{{('参考片改编' if d.sheets else '商品原创') ~ ' · ' ~ d.country if project else '上传商品，选择目标市场。加入参考片，就能借鉴它的镜头和节奏。'}}</p></div>
+{% if project %}<a class="button secondary" href="/director">新项目 / 历史</a>{% endif %}</header>
+{% macro flu() %}
+<label>Flu 配置<select name="profile">{% for p in profiles if p.kind=='text' and p.provider=='flu' %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}</select></label>
+{% endmacro %}
+{% if not project %}
+<div class="desk">
+<form class="surface" method="post" action="/director" enctype="multipart/form-data">
+<h2>01　上传素材</h2>
+<div class="pair">
+<label>商品图 · 必填<input type="file" name="product" accept="image/jpeg,image/webp,image/png" required><small>JPG、PNG、WebP，最多 5 MB</small></label>
+<label>参考视频 · 可选<input type="file" name="video" accept=".mp4,.mov"><small>MP4、MOV，1–90 秒，最多 100 MB</small></label>
+<label>目标国家或地区<input name="country" placeholder="例如 德国、美国、泰国" required maxlength="60"></label>
+<label>口播语言 · 可选<input name="language" placeholder="按当地语言自动选择" maxlength="80"></label>
+</div>
+<label>商品名 · 可选<input name="name" maxlength="100" placeholder="留空时根据商品图创作"></label>
+<label>已核实卖点 · 可选<textarea name="facts" maxlength="1500" placeholder="例如 杯身有刻度。未填写时只使用图片中可见的特征。"></textarea></label>
+<label>创意要求 / 原片关键台词 · 可选<textarea name="notes" maxlength="1500" placeholder="例如 保留前两秒反差，在厨房演示，避免价格承诺。"></textarea></label>
+<p>保存到本地商品库。参考片仅保留四张抽帧图，不分析音轨。请使用有权处理的素材。</p>
+<button type="submit">保存素材并预览</button>
+</form>
+<aside class="surface"><h2>最近项目</h2>{% for p in projects %}<a class="recent" href="/director/{{p.id}}">{{p.name}}<small>{{p.updated}} UTC</small></a>{% else %}<p>保存后可随时从这里继续。</p>{% endfor %}
+<hr><small>创意导演 V5.0 · 视觉分镜 V5.0<br>逆向导演 V0.1 · 视觉抽样模式</small></aside>
+</div>
+{% else %}
+{% set link='/director/'~project.id %}
+<div class="surface refs">
+<a href="{{link}}/asset/0" target="_blank"><img src="{{link}}/asset/0" alt="商品原图"></a>
+<div><b>{{d.country}} · {{d.language}}</b><p>{{d.facts}}</p><p>{{d.notes}}</p>
+{% if d.sheets %}<small>参考片 {{d.seconds}} 秒 · 24 个均匀采样画面，按行阅读。仅用于借鉴结构，未转录原声。</small>
+<div class="samples">{% for sheet in d.sheets %}<a href="{{link}}/asset/{{loop.index+1}}" target="_blank"><img src="{{link}}/asset/{{loop.index+1}}" alt="采样第{{loop.index}}页"></a>{% endfor %}</div>{% endif %}</div>
+</div>
+{% if d.error %}<div class="surface warning" role="alert">{{d.error}}</div>{% endif %}
+{% if project.busy %}
+<form method="post" class="surface" action="{{link}}"><input type="hidden" name="revision" value="{{project.revision}}">
+<p>操作正在进行。请稍后刷新，避免重复调用。</p>
+<details><summary>操作已中断？</summary><label><input type="checkbox" name="reconciled" required> 已确认请求停止，并核对可能产生的费用</label><button name="operation" value="unlock">解除中断状态</button></details></form>
+{% elif not d.shots %}
+<form method="post" class="surface" action="{{link}}"><input type="hidden" name="revision" value="{{project.revision}}">
+<h2>02　{% if d.sheets %}拆解参考片，改编为商品脚本{% else %}按目标市场创作脚本{% endif %}</h2>
+<p>输出 9 个关键画面、当地口播和中文译意。可编辑后再决定是否生成分镜图。</p>
+{{flu()}}
+<label class="check"><input type="checkbox" name="paid"> 同意将商品资料{% if d.sheets %}和抽帧图{% endif %}发送至 Flu，文本调用可能收费。</label>
+<div class="actions"><button name="operation" value="write">AI 创作脚本</button><button class="secondary" name="operation" value="manual">手动填写脚本</button></div></form>
+{% else %}
+<form action="{{link}}" method="post" enctype="multipart/form-data" id="director-edit">
+<input type="hidden" name="revision" value="{{project.revision}}">
+{% if not d.batch %}<p>保存脚本、绘制分镜和提交视频都使用当前编辑内容。只需脚本时可跳过第 03 步。</p>{% endif %}
+<section class="surface"><h2>02　镜头脚本</h2><p>{{d.analysis}}</p>
+<label>口播语言<input name="language" value="{{d.language}}" required maxlength="80"></label>
+{% for x in d.shots %}<div class="shot"><b>{{times[loop.index0]}}–{{times[loop.index]}}s</b>
+<label>画面 {{loop.index}}<textarea name="v{{loop.index0}}" maxlength="300" required>{{x.visual}}</textarea></label>
+<label>口播 · 可留白<textarea name="a{{loop.index0}}" maxlength="160">{{x.voice}}</textarea></label></div>{% endfor %}
+<label>中文译意<textarea name="summary" maxlength="1500">{{d.summary}}</textarea></label>
+{% if not d.batch %}<button name="operation" value="save" class="secondary">保存脚本</button>{% endif %}</section>
+<section class="surface"><h2>03　分镜图 <small>可跳过</small></h2>
+<p>仅写脚本时直接到第 04 步。生成或上传图片后，仍由你选择是否发给视频模型。</p>
+{% if d.board %}<a href="{{link}}/asset/1" target="_blank"><img class="board" src="{{link}}/asset/1" alt="当前分镜图"></a>
+<p>请检查九格顺序、商品外观、人物与动作连续性。{% if d.board_source!=board_text %}画面已更改，附加前请重新生成或上传。{% endif %}</p>{% endif %}
+{% if not d.batch %}
+<details><summary>AI 生成九宫格 · 单独计费</summary>
+<p>{% if image_host %}已指定独立生图服务 {{image_host}}，使用独立密钥。{% else %}当前使用 Flu。请先确认已开通图片编辑模型。也可在项目 .env 配置 DIRECTOR_IMAGE_URL（含 /v1 的 HTTPS 地址）、DIRECTOR_IMAGE_KEY 和 DIRECTOR_IMAGE_MODEL，使用独立服务。{% endif %} 接口须支持 /images/edits 和 b64_json 返回。</p>
+<input type="hidden" name="image_host" value="{{image_host or ''}}"><div class="pair">{% if not image_host %}{{flu()}}{% endif %}<label>图片编辑模型 ID<input name="model" value="{{image_model}}" placeholder="填写已开通的模型 ID"></label></div>
+<label class="check"><input type="checkbox" name="paid"> 同意发送商品图和分镜描述至 {{image_host or "Flu"}}，确认可能单独收费。</label>
+<button name="operation" value="draw">生成并预览分镜图</button></details>
+<details><summary>上传已有分镜图 / 查看绘图提示词</summary><p>提示词来自上次保存的画面，修改后请先保存脚本。</p><textarea readonly rows="7">{{board_text}}</textarea>
+<label>分镜图 · 最大 5 MB<input type="file" name="board" accept="image/jpeg,image/png,image/webp"></label>
+<button name="operation" value="upload" class="secondary">保存分镜图</button></details>{% endif %}</section>
+<section class="surface"><h2>04　生成视频</h2>
+{% if d.batch %}<a class="button" href="/batches/{{d.batch}}">查看任务 #{{d.batch}}</a><p>此脚本已提交，已冻结。</p>
+{% else %}
+<label class="check"><input type="checkbox" name="attach" {% if not d.board %}disabled{% endif %}> 附加分镜图作为第二张参考图{% if not d.board %}（尚无分镜图）{% endif %}</label>
+<p>始终提交商品原图和脚本。好猫仅支持单图。米粒会通过好猫上传参考图并生成可公开读取的链接。Mock 只生成模拟片。</p>
+<div class="pair"><label>视频渠道与清晰度<select name="video">
+{% for p in profiles if p.kind=='video' and p.runnable and p.model!='standard' %}{% for r in p.resolutions if p.provider!='mock' or r=='preview' %}<option data-provider="{{p.provider}}" value="{{p.id}}|{{r}}">{{'Mock 本地测试' if p.provider=='mock' else p.name}} · {{r}}</option>{% endfor %}{% endfor %}</select></label>
+<label>单条预留费用<input name="unit" type="number" min="0.01" max="1000000" step="0.01" placeholder="按渠道报价填写"></label></div>
+<label class="check"><input name="review" type="checkbox"> 已审核脚本、商品与所选图片，确认提交 1 条。真实渠道将接收素材并可能扣费，预留金额不限制实际扣款。</label>
+<button name="operation" value="video">提交到任务中心</button>{% endif %}</section>
+</form>
+{% endif %}
+{% if d.history %}<details class="surface"><summary>项目记录 · {{d.history|length}}</summary>{% for event in d.history|reverse %}<p>{{event}}</p>{% endfor %}</details>{% endif %}
+{% endif %}
+</div>{% endblock %}

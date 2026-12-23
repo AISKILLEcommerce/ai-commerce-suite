@@ -1,0 +1,24 @@
+{% if v.state == 'failed' %}
+  {% if v.failure_kind == 'generation_terminal' %}
+    <p class="error">供应商已明确生成失败，不再查询此任务，生成并发已释放。旧任务 ID 和费用预留保留，费用是否产生仍需人工核对。</p>
+    <form method="post" action="/videos/{{v.id}}/regenerate" data-confirm="这会发起新的生成尝试，可能再次收费。旧任务记录和待核对费用将保留，并先为新尝试检查和预留预算。继续？"><input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+      <input type="hidden" name="version" value="{{v.version}}">
+      <button>重新生成（可能再次收费）</button>
+    </form>
+  {% elif v.failure_kind == 'result' %}
+    <p>供应商已完成生成，本地下载、校验或文案处理失败。并发已释放；下面的操作只继续获取和处理原视频，不重新生成。</p>
+    <form method="post" action="/videos/{{v.id}}/retry"><input type="hidden" name="csrf" value="{{ request.state.csrf }}"><input type="hidden" name="version" value="{{v.version}}"><button>继续获取原视频（不重新生成）</button></form>
+  {% elif v.provider_id %}
+    <p class="error">供应商状态尚不明确，仍保留生成并发和费用预留。请核对原任务；不能据此另行提交新生成。</p>
+    <form method="post" action="/videos/{{v.id}}/retry"><input type="hidden" name="csrf" value="{{ request.state.csrf }}"><input type="hidden" name="version" value="{{v.version}}"><button>重新查询原任务状态（不重新提交）</button></form>
+  {% else %}
+    <p>准备或提交已明确失败，未取得供应商任务。重试将再次尝试提交，并先检查预算。</p>
+    <form method="post" action="/videos/{{v.id}}/retry"><input type="hidden" name="csrf" value="{{ request.state.csrf }}"><input type="hidden" name="version" value="{{v.version}}"><button>重试准备与提交</button></form>
+  {% endif %}
+{% endif %}
+{% if v.state in ('failed','needs_review') and v.provider_state in ('failed','completed') and v.fee_status == 'needs_reconciliation' %}
+<details><summary>人工核对本次费用</summary>
+  <p>预留 {{v.reservation|money}} 不代表实际扣费。核对供应商后填写本次确认的记账金额；确认未收费可填 0。这只更新本地账目，不向供应商取消任务或发起退款。</p>
+  <form method="post" action="/videos/{{v.id}}/settle-fee"><input type="hidden" name="csrf" value="{{ request.state.csrf }}"><input type="hidden" name="version" value="{{v.version}}"><label>人工确认金额<input type="number" name="amount" min="0" max="1000000" step="0.01" required></label><label class="inline"><input type="checkbox" name="confirmed_fee" value="1" required> 已核对本次任务费用，确认更新本地账目</label><button class="secondary">确认本次费用</button></form>
+</details>
+{% endif %}

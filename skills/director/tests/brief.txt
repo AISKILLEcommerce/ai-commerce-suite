@@ -1,0 +1,1 @@
+德国 TikTok Shop，仿真植物 OL180-BASKET、PB180-WHITE，各做两条最能让人想拥有的原创视频。每条 15 秒 9:16，Seedance 2.0 Fast，使用本机 C:/Users/USER/Desktop/PlantKit-V1 下两款对应 sku.json、01_full.jpg、02_structure.png，比例图只供审核。两款各一条面向还没打算买绿植的人，一条帮已有意向者做选择。无额外实拍。按 OL1、OL2、PB1、PB2 顺序，每条交付标题、时间分镜、德语台词和中文翻译、独立中文生成提示词、必要剪辑说明及德国站发布文案标签和翻译。勿提技能版本。

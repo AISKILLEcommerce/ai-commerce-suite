@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GigaB2B 商品资料与定价</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1>GigaB2B 商品资料与定价</h1>
+  </header>
+  <section aria-labelledby="export-heading">
+    <div class="row">
+      <h2 id="export-heading">商品导出</h2>
+      <button id="scan" class="secondary" type="button">重新扫描</button>
+    </div>
+    <p role="status" id="scan-status">正在识别商品页…</p>
+    <div id="product" hidden>
+      <h3 id="title"></h3>
+      <label id="manual-title-row" hidden>商品标题（选填）<input id="manual-title" maxlength="650" placeholder="可粘贴商品页上的标题"></label>
+      <dl>
+        <div><dt>SKU</dt><dd id="sku"></dd></div>
+        <div><dt>GigaB2B 单价</dt><dd id="price"></dd></div>
+        <div><dt>预计代发费</dt><dd id="fee"></dd></div>
+        <div><dt>识别到的图片</dt><dd id="images"></dd></div>
+      </dl>
+      <div class="actions">
+        <button id="download" type="button">下载图片和资料 ZIP</button>
+        <button id="csv" class="secondary" type="button">只下载商品 CSV</button>
+      </div>
+      <p id="download-status" class="note" role="status"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading">德国 TikTok Shop 定价</h2>
+    <div class="toolbar">
+      <label>从原定价表选商品<select id="preset"><option value="">选择 SKU</option></select></label>
+      <button id="fill-giga" type="button" class="secondary" disabled>使用当前 GigaB2B 商品</button>
+    </div>
+    <form id="pricing">
+      <div class="grid">
+        <label>目标净利率 %<input name="target" inputmode="decimal" type="number" min="0" max="99.99" step="any" placeholder="例如 20" required></label>
+        <label>商品成本<input name="cost" inputmode="decimal" type="number" min="0" step="any" required></label>
+        <label>成本币种<select name="currency"><option value="EUR">EUR 欧元</option><option value="RMB">RMB 人民币</option></select></label>
+        <label>物流费口径<select name="mode"><option value="manual">代发 / 手填物流费</option><option value="platform">TikTok 平台运费表</option></select></label>
+        <label id="manual-field">预计代发 / 物流费 € / 单<input name="fee" inputmode="decimal" type="number" min="0" step="any" required></label>
+        <label>买家付运费 €（含 VAT）<input name="shipping" type="number" min="0" step="any" value="0" required></label>
+        <label>广告费 € / 单<input name="ads" type="number" min="0" step="any" value="0" required></label>
+        <label>头程及其他成本 ¥ / 单<input name="other" type="number" min="0" step="any" value="0" required></label>
+      </div>
+      <div class="grid" id="platform-fields" hidden>
+        <label>计费重量 kg<input name="weight" type="number" min="0.001" max="30" step="any"></label>
+        <label>订单类型<select name="order"><option>标准</option><option>CBT</option></select></label>
+        <label>卖家档位<select name="tier"><option>XS</option><option>S</option><option>M</option><option>L</option></select></label>
+        <label>配送方式<select name="delivery"><option>上门</option><option>PUDO</option></select></label>
+      </div>
+      <details>
+        <summary>费率、汇率和退货设置</summary>
+        <div class="grid" id="rate-fields"></div>
+      </details>
+      <p class="note">沿用原表的广告后净利率口径，按退货后不含 VAT 的商品销售额计算。原表费率可以修改。</p>
+      <div class="actions"><button type="submit">计算目标售价</button></div>
+    </form>
+    <p id="pricing-status" class="note" role="status"></p>
+    <div id="result" class="result" aria-live="polite" hidden></div>
+  </section>
+</main>
+<script type="module" src="export.mjs"></script>
+</html>

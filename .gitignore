@@ -1,0 +1,8 @@
+.env*
+*.sqlite*
+*.db
+*.log
+node_modules/
+__pycache__/
+*.zip
+*.mp4

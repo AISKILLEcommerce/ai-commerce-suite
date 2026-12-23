@@ -1,0 +1,38 @@
+Codex 原生 TUI：第三方 API 独立入口
+
+启动：双击 Start-Codex-TUI-API.cmd。
+检查配置：双击 Check-Codex-TUI-API.cmd。
+以后更换服务或密钥：双击 Configure-Codex-TUI-API.cmd。
+请将这几个文件和 Codex-TUI-API.ps1 保持在同一目录。
+
+本次已配置：
+API 地址：https://new.fluapi.com/v1
+模型：gpt-6.1-sol（沿用原 TUI 使用的模型，并已确认在 API 模型列表中）
+密钥来源：C:\Users\USER\Desktop\flu.txt
+密钥只在运行时读取并注入 TUI 进程，没有复制到本目录、配置文件或全局环境变量。
+当前请保留 flu.txt 的位置和其中独立一行的 sk- 密钥格式。
+通过 Configure 重新配置时，会改用当前 Windows 用户的 DPAPI 加密存储。
+
+隔离方式：
+App 继续使用 C:\Users\USER\.codex 和已有 ChatGPT 登录。
+专用入口使用 C:\Users\USER\Documents\Codex\Codex-TUI-API\.codex。
+TUI 的配置、会话记录与本地状态写入专用目录。
+启动器只允许 API 登录，使用独立的 tui_api 提供商，并使用 --no-daemon 启动。
+启动器清理继承的 App 会话及 IPC 环境变量，只为 TUI 进程设置 CODEX_HOME 和 API 密钥。
+没有修改用户级或系统级环境变量，也没有退出或更换 App 的账号。
+这是配置、凭据和会话状态的分离，不是 Windows 用户或文件访问权限的隔离。
+
+以后请通过 Start-Codex-TUI-API.cmd 启动 API TUI。
+直接输入 codex 或使用原来的快捷方式，仍可能读取默认的 App 配置。
+原先已经打开的 TUI 窗口不会自动切换，请退出旧窗口后使用新入口。
+
+默认工作目录：C:\Users\USER\Documents\Codex。
+如需在其他项目启动，可在 PowerShell 运行：
+& 'C:\Users\USER\Documents\Codex\2026-11-30\codex-cli-tui-x20\outputs\Start-Codex-TUI-API.cmd' -WorkingDirectory 'D:\YourProject'
+
+验证结果：
+第三方 /models 接口返回 HTTP 200，并包含 gpt-6.1-sol。
+第三方 /responses 接口实际请求返回 HTTP 200，状态 completed。
+原生 CLI 0.172.0 已加载独立目录、tui_api 提供商和目标模型。
+后台执行环境的 Windows TLS 连接失败，尚未确认正常桌面终端中的完整对话。
+首次在正常终端打开后，可输入 /status 核对 provider/model，再发送简单消息验证。

@@ -1,0 +1,27 @@
+/* SSEU additions to the inspected public reference layout. */
+body .haomao-desktop-title text{letter-spacing:20px}
+body .logo-dk .user-brand-icon,body .logo-mb .user-brand-icon{filter:none}
+body .showcase-kicker{font-size:12px}
+body .experience-cta{min-height:52px}
+body .tool-download-card{min-height:68px}
+body .site-footer{padding-bottom:34px}
+body .tool-download-copy small{font-size:12px}
+body .showcase-media img{aspect-ratio:16/10;object-fit:contain}
+body .image-viewer__close{color:#fff;background:transparent;border:0;font-size:30px}
+body[data-motion=paused] .experience-cta::before{animation:none}
+body .hero .logo{position:relative}
+body .hero .logo.logo-dk{translate:0 -4vh}
+body .tool-download-card .icon{width:20px;height:20px}
+body .showcase-media{cursor:zoom-in}
+@media(max-width:64em){body .hero-inner .logo.logo-mb{max-width:80vw}body .scene-motion{font-size:12px}}
+@media(prefers-reduced-motion:reduce){body .hero .logo{transform:none!important;translate:none!important}body .tool-downloads{transition:none!important}}
+@media(prefers-contrast:more){body .experience-cta,body .tool-download-card,body .showcase-media{border-color:#c7d4ff}body .showcase-copy>p:last-child,body .showcase-intro>p:last-child{color:#e5ecff}}
+
+body .experience-cta.sseu-cta-compact{top:32px;left:auto;right:40px;width:148px;height:48px;min-height:48px;transform:none;translate:none;font-size:15px;letter-spacing:.05em}
+body .api-doc-link.sseu-doc-compact{top:32px;left:auto;right:204px;min-height:48px;transform:none;translate:none}
+@media(max-width:760px){body .experience-cta.sseu-cta-compact{right:16px;top:16px;width:120px;height:44px;min-height:44px;font-size:14px}body .api-doc-link.sseu-doc-compact{right:148px;top:16px;min-height:44px}}
+@media(max-width:760px){body .scene-motion{bottom:auto;top:12px;right:12px}}
+@media(max-width:760px){body.landing-scrolled .scene-motion{bottom:12px;top:auto}}
+html:not(.sseu-js) .scene-motion{display:none}
+html:not(.sseu-js) .experience-cta::before{animation:none}
+html:not(.sseu-js) .experience-cta,html:not(.sseu-js) .tool-downloads,html:not(.sseu-js) .api-doc-link{position:absolute}
