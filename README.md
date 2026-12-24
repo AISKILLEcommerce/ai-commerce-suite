@@ -1,6 +1,6 @@
 # AI 电商项目导航
 
-这里汇集了 24 个项目，其中 10 个已独立建仓，其余 14 个暂由本仓库托管。点击项目名称查看中文介绍、安装步骤与使用示例，点击下载可获取单个项目的主分支 ZIP。
+这里汇集了 24 个项目，其中 20 个已独立建仓，其余 4 个暂由本仓库托管。点击项目名称查看中文介绍、安装步骤与使用示例，点击下载可获取单个项目的主分支 ZIP。
 
 ## 按任务选择
 
@@ -29,21 +29,21 @@
 | --- | --- | --- | --- |
 | [TikTok 带货创意导演](https://github.com/AISKILLEcommerce/tiktok-creative-director) | 规划带货视频的开场、产品展示与创意实验。 | [ZIP](https://github.com/AISKILLEcommerce/tiktok-creative-director/archive/refs/heads/main.zip) | [目录](./skills/director/) |
 | [豆奶生产辅助技能](https://github.com/AISKILLEcommerce/dounai-production) | 核对本地商品、参考图和成稿，跟踪批次进度。 | [ZIP](https://github.com/AISKILLEcommerce/dounai-production/archive/refs/heads/main.zip) | [目录](./skills/dounai-production/) |
-| [TikTok 创意研究与验收](./skills/research/)（目录） | 提供创意实验设计、机制审计和评审资料。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-creative-research.zip) | [目录](./skills/research/) |
-| [视频反推导演](./skills/reverse-director/)（目录） | 拆解视频镜头、口播节奏和商品展示方式。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/video-reverse-director.zip) | [目录](./skills/reverse-director/) |
-| [SSEU 德语带货提示词](./skills/sseu-prompts/)（目录） | 为德国市场准备商品展示、德语口播和视频提示词。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/sseu-de-video-prompts.zip) | [目录](./skills/sseu-prompts/) |
-| [TikTok 视频分镜](./skills/storyboard/)（目录） | 将商品脚本拆成可拍摄的镜头与生成提示词。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-video-storyboard.zip) | [目录](./skills/storyboard/) |
-| [TikTok 电商创意技能](./skills/tiktok-commerce-creative/)（目录） | 从受众需求和商品卖点生成短视频创意。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-commerce-creative.zip) | [目录](./skills/tiktok-commerce-creative/) |
-| [爆款视频创意技能](./skills/viral-video-creative/)（目录） | 分析短视频吸引力并生成可测试的创意变体。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/viral-video-creative.zip) | [目录](./skills/viral-video-creative/) |
+| [TikTok 创意研究与验收](https://github.com/AISKILLEcommerce/tiktok-creative-research) | 提供创意实验设计、机制审计和评审资料。 | [ZIP](https://github.com/AISKILLEcommerce/tiktok-creative-research/archive/refs/heads/main.zip) | [目录](./skills/research/) |
+| [视频反推导演](https://github.com/AISKILLEcommerce/video-reverse-director) | 拆解视频镜头、口播节奏和商品展示方式。 | [ZIP](https://github.com/AISKILLEcommerce/video-reverse-director/archive/refs/heads/main.zip) | [目录](./skills/reverse-director/) |
+| [SSEU 德语带货提示词](https://github.com/AISKILLEcommerce/sseu-de-video-prompts) | 为德国市场准备商品展示、德语口播和视频提示词。 | [ZIP](https://github.com/AISKILLEcommerce/sseu-de-video-prompts/archive/refs/heads/main.zip) | [目录](./skills/sseu-prompts/) |
+| [TikTok 视频分镜](https://github.com/AISKILLEcommerce/tiktok-video-storyboard) | 将商品脚本拆成可拍摄的镜头与生成提示词。 | [ZIP](https://github.com/AISKILLEcommerce/tiktok-video-storyboard/archive/refs/heads/main.zip) | [目录](./skills/storyboard/) |
+| [TikTok 电商创意技能](https://github.com/AISKILLEcommerce/tiktok-commerce-creative) | 从受众需求和商品卖点生成短视频创意。 | [ZIP](https://github.com/AISKILLEcommerce/tiktok-commerce-creative/archive/refs/heads/main.zip) | [目录](./skills/tiktok-commerce-creative/) |
+| [爆款视频创意技能](https://github.com/AISKILLEcommerce/viral-video-creative) | 分析短视频吸引力并生成可测试的创意变体。 | [ZIP](https://github.com/AISKILLEcommerce/viral-video-creative/archive/refs/heads/main.zip) | [目录](./skills/viral-video-creative/) |
 
 ## 内容案例与运营资料（6）
 
 | 项目入口 | 项目内容 | 获取 | 目录 |
 | --- | --- | --- | --- |
-| [AI 短视频脚本公式](./projects/formulas/)（目录） | 整理带货脚本结构和视频制作流程。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/ai-video-script-formulas.zip) | [目录](./projects/formulas/) |
-| [德国橄榄树带货脚本](./projects/olive-DE/)（目录） | 收录橄榄树短视频脚本、口播及分镜示例。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/olive-tree-de-scripts.zip) | [目录](./projects/olive-DE/) |
-| [欧洲站定价项目简介](./projects/pricing/)（目录） | 仅收录德国及欧盟定价表的版本简介，未提供实际工作簿、价格或计算程序。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-shop-eu-pricing.zip) | [目录](./projects/pricing/) |
-| [德国三层晾衣架市场研究](./projects/rack-DE/)（目录） | 收录德国市场研究及营销决策文档 V1。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/drying-rack-de-research.zip) | [目录](./projects/rack-DE/) |
+| [AI 短视频脚本公式](https://github.com/AISKILLEcommerce/ai-video-script-formulas) | 整理带货脚本结构和视频制作流程。 | [ZIP](https://github.com/AISKILLEcommerce/ai-video-script-formulas/archive/refs/heads/main.zip) | [目录](./projects/formulas/) |
+| [德国橄榄树带货脚本](https://github.com/AISKILLEcommerce/olive-tree-de-scripts) | 收录橄榄树短视频脚本、口播及分镜示例。 | [ZIP](https://github.com/AISKILLEcommerce/olive-tree-de-scripts/archive/refs/heads/main.zip) | [目录](./projects/olive-DE/) |
+| [欧洲站定价项目简介](https://github.com/AISKILLEcommerce/tiktok-shop-eu-pricing) | 仅收录德国及欧盟定价表的版本简介，未提供实际工作簿、价格或计算程序。 | [ZIP](https://github.com/AISKILLEcommerce/tiktok-shop-eu-pricing/archive/refs/heads/main.zip) | [目录](./projects/pricing/) |
+| [德国三层晾衣架市场研究](https://github.com/AISKILLEcommerce/drying-rack-de-research) | 收录德国市场研究及营销决策文档 V1。 | [ZIP](https://github.com/AISKILLEcommerce/drying-rack-de-research/archive/refs/heads/main.zip) | [目录](./projects/rack-DE/) |
 | [TikTok 创意工作室案例库](./projects/studio/)（目录） | 按商品整理仿真植物资料和创作成稿。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-creative-studio.zip) | [目录](./projects/studio/) |
 | [旅人蕉视频选题目录](./projects/TP26002WP/)（目录） | 收录 TP26002WP 高 CTR V3 的七条成片标题，未提供视频文件。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tp26002wp-video-catalog.zip) | [目录](./projects/TP26002WP/) |
 
@@ -56,7 +56,7 @@
 
 ## 版本说明
 
-本仓库保留首次发布的 项目文件及目录结构。各独立仓库拥有自己的提交历史，后续更新不会自动同步到这里。涉及第三方资源时，请查看各自的许可与署名。
+本仓库保留首次发布的项目文件及目录结构。各独立仓库拥有自己的提交历史，后续更新不会自动同步到这里。涉及第三方资源时，请查看各自的许可与署名。
 
 本仓库为筛选后的源码与文档快照。版本信息指本地项目历史。运行配置、账号、数据集、定价表、成片及原始媒体未随源码分发。部分条目仅有简介，部分依赖和测试样本需自行配置。Alpha6.1 增量文件见 tools/dounai/updates。未进行完整运行验证。
 ## 发布说明
