@@ -1,33 +1,62 @@
-# AI 电商项目与工具集
+# AI 电商项目导航
 
-面向德国市场的短视频制作、选品、评价分析和创意研究。
+这里汇集了 24 个项目，其中 10 个已独立建仓，其余 14 个暂由本仓库托管。点击项目名称查看中文介绍、安装步骤与使用示例，点击下载可获取单个项目的主分支 ZIP。
 
-- [SSEU 本地短视频系统](tools/sseu/) — 德国市场商品录入、后台任务、审核和批量导出
-- [豆奶批量视频工具](tools/dounai/) — V3、V4 系列及 V5。Alpha6 为目录，Alpha6.1 有源码压缩包和验收包。
-- [比特浏览器与运营模块](tools/operations/) — 含实验目录和运营交付件，可能属于豆奶子模块
-- [电商商品采集原型](tools/commerce-collector/) — Node.js，适配 FastMoss 中文商品详情页快照
-- [FastMoss 采集插件](tools/fastmoss-collector/) — V1.0，浏览器扩展面板及脚本
-- [GigaB2B 商品导出插件](tools/gigab2b-exporter/) — 桌面有源码，另有 1.1 至 1.3 版本包
-- [TikTok 与 Amazon 评论采集插件](tools/reviews/) — 合并 TK V1.0 和双平台 V1.1–1.4
-- [Codex TUI API 脚本](tools/codex-tui/) — 配置、启动和检查脚本
-- [TikTok 带货创意导演](skills/director/) — V4.3、V5.0 与 D0/D1 交付，含测试与实验手册
-- [TikTok 创意研究与验收](skills/research/) — 逐稿证据、来源、复现实验和验收报告
-- [TikTok 视频分镜](skills/storyboard/) — V5.2 交付与本地技能目录
-- [视频反推导演](skills/reverse-director/) — V0.2 与 OliveDE03 中的副本
-- [爆款视频创意](skills/viral-video-creative/) — viral-video-creative，另有 V1.2 包
-- [TikTok 电商创意](skills/tiktok-commerce-creative/) — 脚本、参考库与技能说明
-- [SSEU 提示词技能包](skills/sseu-prompts/) — 与本地视频系统同批交付
-- [TikTok 创意工作室](projects/studio/) — 3 组商品资料和素材，橄榄树、旅人蕉成稿
-- [旅人蕉高 CTR V3](projects/TP26002WP/) — TP26002WP-6FT，7 条成片与视频清单
-- [德国橄榄树脚本与口播](projects/olive-DE/) — B31–B35、V4.2 五条脚本及德语口播分镜
-- [德国三层晾衣架研究](projects/rack-DE/) — 市场研究与营销决策 V1
-- [TikTok Shop 欧盟与德国定价](projects/pricing/) — 简版、欧盟版及模板版
-- [AI 短视频创作公式与任务表](projects/formulas/) — 桌面流程和脚本文档
-- [fastmoss-skills](third-party/fastmoss-skills/)（第三方技能，许可证随附）
-- [playwright](third-party/playwright/)（第三方技能，许可证随附）
-- [豆奶生产技能](skills/dounai-production/)
+## 按任务选择
 
-## 使用范围
+- **选品与调研**　从 [FastMoss 分析技能](./third-party/fastmoss-skills/) 了解市场，再用 [评价采集器](https://github.com/AISKILLEcommerce/tiktok-amazon-review-collector) 整理有权访问的评论。
+- **制作短视频**　先用 [创意导演](https://github.com/AISKILLEcommerce/tiktok-creative-director) 拟定开场，再用 [视频分镜](./skills/storyboard/) 拆镜，最后在 [SSEU](https://github.com/AISKILLEcommerce/sseu-ai-video) 试跑模拟任务。
+- **管理批次**　先查看 [豆奶工作台](https://github.com/AISKILLEcommerce/dounai-video-studio) 的版本要求，再配置 [生产辅助技能](https://github.com/AISKILLEcommerce/dounai-production)。
+
+> 创意导演和电商创意技能均声明为 `tiktok-commerce-creative`。同一环境请只启用其中一套，避免覆盖。
+
+## 软件与浏览器扩展（8）
+
+| 项目入口 | 项目内容 | 获取 | 目录 |
+| --- | --- | --- | --- |
+| [豆奶批量视频工作台](https://github.com/AISKILLEcommerce/dounai-video-studio) | 管理视频生产任务、调度和发布流程，含 Alpha6 基础版和 Alpha6.1 增量。 | [ZIP](https://github.com/AISKILLEcommerce/dounai-video-studio/archive/refs/heads/main.zip) | [目录](./tools/dounai/) |
+| [SSEU 带货短视频系统](https://github.com/AISKILLEcommerce/sseu-ai-video) | 将商品、文案、视频任务与审核结果关联，面向德国市场。 | [ZIP](https://github.com/AISKILLEcommerce/sseu-ai-video/archive/refs/heads/main.zip) | [目录](./tools/sseu/) |
+| [比特浏览器运营实验室](https://github.com/AISKILLEcommerce/bitbrowser-operations-lab) | 通过本地 API 验证浏览器连接和自动化任务。 | [ZIP](https://github.com/AISKILLEcommerce/bitbrowser-operations-lab/archive/refs/heads/main.zip) | [目录](./tools/operations/) |
+| [电商商品快照采集器](https://github.com/AISKILLEcommerce/commerce-collector) | 保存 FastMoss 中文商品详情页的已渲染数据，按商品 ID 更新记录。 | [ZIP](https://github.com/AISKILLEcommerce/commerce-collector/archive/refs/heads/main.zip) | [目录](./tools/commerce-collector/) |
+| [FastMoss 商品采集助手](https://github.com/AISKILLEcommerce/fastmoss-collector) | 在浏览器侧栏整理商品详情和多个分析模块。 | [ZIP](https://github.com/AISKILLEcommerce/fastmoss-collector/archive/refs/heads/main.zip) | [目录](./tools/fastmoss-collector/) |
+| [GigaB2B 商品资料导出器](https://github.com/AISKILLEcommerce/gigab2b-exporter) | 按商品变体整理图片及产品资料。 | [ZIP](https://github.com/AISKILLEcommerce/gigab2b-exporter/archive/refs/heads/main.zip) | [目录](./tools/gigab2b-exporter/) |
+| [TikTok 与 Amazon 评价采集器](https://github.com/AISKILLEcommerce/tiktok-amazon-review-collector) | 整理 TikTok 评论和 Amazon.de 商品评价，可导出 Excel、CSV 和 JSON。 | [ZIP](https://github.com/AISKILLEcommerce/tiktok-amazon-review-collector/archive/refs/heads/main.zip) | [目录](./tools/reviews/) |
+| [Codex TUI 配置工具](https://github.com/AISKILLEcommerce/codex-tui-api) | 在 Windows 上独立配置、检查和启动 Codex 命令行入口。 | [ZIP](https://github.com/AISKILLEcommerce/codex-tui-api/archive/refs/heads/main.zip) | [目录](./tools/codex-tui/) |
+
+## 创意技能与研究（8）
+
+| 项目入口 | 项目内容 | 获取 | 目录 |
+| --- | --- | --- | --- |
+| [TikTok 带货创意导演](https://github.com/AISKILLEcommerce/tiktok-creative-director) | 规划带货视频的开场、产品展示与创意实验。 | [ZIP](https://github.com/AISKILLEcommerce/tiktok-creative-director/archive/refs/heads/main.zip) | [目录](./skills/director/) |
+| [豆奶生产辅助技能](https://github.com/AISKILLEcommerce/dounai-production) | 核对本地商品、参考图和成稿，跟踪批次进度。 | [ZIP](https://github.com/AISKILLEcommerce/dounai-production/archive/refs/heads/main.zip) | [目录](./skills/dounai-production/) |
+| [TikTok 创意研究与验收](./skills/research/)（目录） | 提供创意实验设计、机制审计和评审资料。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-creative-research.zip) | [目录](./skills/research/) |
+| [视频反推导演](./skills/reverse-director/)（目录） | 拆解视频镜头、口播节奏和商品展示方式。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/video-reverse-director.zip) | [目录](./skills/reverse-director/) |
+| [SSEU 德语带货提示词](./skills/sseu-prompts/)（目录） | 为德国市场准备商品展示、德语口播和视频提示词。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/sseu-de-video-prompts.zip) | [目录](./skills/sseu-prompts/) |
+| [TikTok 视频分镜](./skills/storyboard/)（目录） | 将商品脚本拆成可拍摄的镜头与生成提示词。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-video-storyboard.zip) | [目录](./skills/storyboard/) |
+| [TikTok 电商创意技能](./skills/tiktok-commerce-creative/)（目录） | 从受众需求和商品卖点生成短视频创意。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-commerce-creative.zip) | [目录](./skills/tiktok-commerce-creative/) |
+| [爆款视频创意技能](./skills/viral-video-creative/)（目录） | 分析短视频吸引力并生成可测试的创意变体。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/viral-video-creative.zip) | [目录](./skills/viral-video-creative/) |
+
+## 内容案例与运营资料（6）
+
+| 项目入口 | 项目内容 | 获取 | 目录 |
+| --- | --- | --- | --- |
+| [AI 短视频脚本公式](./projects/formulas/)（目录） | 整理带货脚本结构和视频制作流程。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/ai-video-script-formulas.zip) | [目录](./projects/formulas/) |
+| [德国橄榄树带货脚本](./projects/olive-DE/)（目录） | 收录橄榄树短视频脚本、口播及分镜示例。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/olive-tree-de-scripts.zip) | [目录](./projects/olive-DE/) |
+| [欧洲站定价项目简介](./projects/pricing/)（目录） | 仅收录德国及欧盟定价表的版本简介，未提供实际工作簿、价格或计算程序。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-shop-eu-pricing.zip) | [目录](./projects/pricing/) |
+| [德国三层晾衣架市场研究](./projects/rack-DE/)（目录） | 收录德国市场研究及营销决策文档 V1。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/drying-rack-de-research.zip) | [目录](./projects/rack-DE/) |
+| [TikTok 创意工作室案例库](./projects/studio/)（目录） | 按商品整理仿真植物资料和创作成稿。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tiktok-creative-studio.zip) | [目录](./projects/studio/) |
+| [旅人蕉视频选题目录](./projects/TP26002WP/)（目录） | 收录 TP26002WP 高 CTR V3 的七条成片标题，未提供视频文件。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/tp26002wp-video-catalog.zip) | [目录](./projects/TP26002WP/) |
+
+## 第三方技能（2）
+
+| 项目入口 | 项目内容 | 获取 | 目录 |
+| --- | --- | --- | --- |
+| [FastMoss 分析技能（第三方）](./third-party/fastmoss-skills/)（目录） | 通过 FastMoss MCP 分析选品、达人和店铺表现。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/fastmoss-skills.zip) | [目录](./third-party/fastmoss-skills/) |
+| [Playwright 浏览器技能（第三方）](./third-party/playwright/)（目录） | 通过命令行浏览网页、采集页面快照并复核交互。 | [ZIP](https://github.com/AISKILLEcommerce/ai-commerce-suite/raw/main/downloads/playwright-cli-skill.zip) | [目录](./third-party/playwright/) |
+
+## 版本说明
+
+本仓库保留首次发布的 项目文件及目录结构。各独立仓库拥有自己的提交历史，后续更新不会自动同步到这里。涉及第三方资源时，请查看各自的许可与署名。
 
 本仓库为筛选后的源码与文档快照。版本信息指本地项目历史。运行配置、账号、数据集、定价表、成片及原始媒体未随源码分发。部分条目仅有简介，部分依赖和测试样本需自行配置。Alpha6.1 增量文件见 tools/dounai/updates。未进行完整运行验证。
 ## 发布说明
